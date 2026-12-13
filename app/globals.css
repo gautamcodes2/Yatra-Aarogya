@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand colours (from the design canvas) */
+  --color-navy: #0f1b2d;
+  --color-saffron: #c2410c;
+  --color-saffron-dark: #9a3412;
+  --color-ground: #f6f5f2;
+  --color-line: #e4e7ec;
+  --color-body: #475467;
+  --color-muted: #667085;
+
+  /* Fonts are loaded with next/font in app/layout.tsx */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* In a layer so Tailwind utility classes (e.g. text-white on a link) still win */
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background: var(--color-ground);
+    color: var(--color-navy);
+  }
+
+  a {
+    color: var(--color-saffron);
+  }
+
+  a:hover {
+    color: var(--color-saffron-dark);
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.8);
+  }
 }
