@@ -1,16 +1,23 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Generate a fully static website
+  output: "export",
+
+  // GitHub repository path
+  basePath: "/Yatra-Aarogya",
+
+  // Required for static image hosting
+  images: {
+    unoptimized: true,
+  },
+
   experimental: {
     agentFeedback: true,
   },
-  // Old trek URLs keep working after the move to /packages/.
-  async redirects() {
-    return [{ source: "/treks/:slug", destination: "/packages/:slug", permanent: true }];
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
+
+  // Keep your existing Turbopack configuration
   turbopack: {
     rules: {
       "*.css": {

@@ -22,7 +22,7 @@
     "eslint-config-next": "16.5.1",
     "gh-pages": "^6.3.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5",
-    "homepage": "https://gautamcodes2.github.io/Yatra-Aarogya"
-  }
+    "typescript": "^5"
+  },
+  "homepage": "https://gautamcodes2.github.io/Yatra-Aarogya"
 }

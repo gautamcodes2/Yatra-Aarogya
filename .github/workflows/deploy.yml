@@ -1,5 +1,5 @@
 
-name: Deploy React App to GitHub Pages
+name: Deploy Next.js App to GitHub Pages
 
 on:
   push:
@@ -33,13 +33,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build React application
+      - name: Build Next.js application
         run: npm run build
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./build
+          path: ./out
 
   deploy:
     environment:
@@ -52,4 +52,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
