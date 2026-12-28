@@ -4,7 +4,10 @@
 export const site = {
   name: "Yatra Aarogya",
   description:
-    "Guided teahouse treks in Nepal: Everest, Annapurna, Langtang, Manaslu, Mustang and beyond, with government-licensed local guides.",
+    "Trekking, cultural tours, pilgrimages and adventure across Nepal, Bhutan, Tibet and India, with a local Himalayan team.",
+  /** Short line shown in the footer. */
+  tagline:
+    "Local Himalayan travel experts for trekking, cultural tours, pilgrimages and adventure in Nepal, Bhutan, Tibet and India.",
 
   /**
    * Your WhatsApp number in international format, digits only, without "+" or spaces.
@@ -15,6 +18,12 @@ export const site = {
 
   /** Optional. Leave empty ("") to hide it from the footer. */
   email: "",
+  /** Optional. Shown in the footer and on the contact page, e.g. "+977 1 4XXXXXX". */
+  phone: "" as string,
+  /** Optional opening hours for the contact page. */
+  officeHours: "Sunday–Friday, 9:00–18:00 (Nepal time)",
+  /** Social profiles. Add e.g. { label: "Facebook", href: "https://facebook.com/..." }. */
+  social: [] as { label: string; href: string }[],
   address: "Thamel, Kathmandu, Nepal",
   /** Optional: your Nepal Tourism Board registration / licence number. */
   licenseNo: "",

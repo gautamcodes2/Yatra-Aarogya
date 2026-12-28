@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // Old trek URLs keep working after the move to /packages/.
+  async redirects() {
+    return [{ source: "/treks/:slug", destination: "/packages/:slug", permanent: true }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

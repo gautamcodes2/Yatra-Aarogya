@@ -10,18 +10,28 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { findImage } from "@/lib/images";
 
 export type Photo = { src: string; alt: string };
 
 const IMAGE_FILE = /\.(jpe?g|png|webp|avif)$/i;
 const COVER_NAMES = ["cover.jpg", "cover.jpeg", "cover.png", "cover.webp", "cover.avif"];
 
+/** Photos can live in public/packages/<slug>/ or (older layout) public/treks/<slug>/. */
+const PHOTO_ROOTS = ["packages", "treks"];
+
+function rootFor(slug: string): string {
+  return (
+    PHOTO_ROOTS.find((root) => fs.existsSync(path.join(process.cwd(), "public", root, slug))) ?? PHOTO_ROOTS[0]
+  );
+}
+
 function trekDir(slug: string): string {
-  return path.join(process.cwd(), "public", "treks", slug);
+  return path.join(process.cwd(), "public", rootFor(slug), slug);
 }
 
 function publicUrl(slug: string, ...parts: string[]): string {
-  return ["", "treks", slug, ...parts].map(encodeURIComponent).join("/");
+  return ["", rootFor(slug), slug, ...parts].map(encodeURIComponent).join("/");
 }
 
 /** "03_namche-bazaar at dusk.jpg" → "Namche bazaar at dusk" */
@@ -55,6 +65,11 @@ export function getTrekPhotos(slug: string, trekTitle: string): Photo[] {
       src: publicUrl(slug, "gallery", file),
       alt: typeof captions[file] === "string" ? captions[file] : `${altFromFileName(file)}, ${trekTitle}`,
     }));
+}
+
+/** Cover for any package: its own photos first, then its public/images fallback, else null. */
+export function getPackageCover(pkg: { slug: string; image?: string }): string | null {
+  return getTrekCover(pkg.slug) ?? findImage(pkg.image);
 }
 
 /** cover.* if present, otherwise the first gallery photo, otherwise null (illustration is used). */

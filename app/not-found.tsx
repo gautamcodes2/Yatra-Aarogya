@@ -6,10 +6,10 @@ export default function NotFound() {
       <h1 className="font-display text-3xl font-extrabold">We couldn&apos;t find that trail</h1>
       <p className="text-body">The page you were looking for doesn&apos;t exist or has moved.</p>
       <Link
-        href="/#treks"
-        className="inline-flex min-h-11 items-center rounded-lg bg-navy px-5 font-semibold text-white"
+        href="/experiences"
+        className="inline-flex min-h-11 items-center rounded-lg bg-navy px-5 font-semibold text-white hover:bg-forest hover:text-white"
       >
-        Browse all treks
+        Browse all experiences
       </Link>
     </main>
   );

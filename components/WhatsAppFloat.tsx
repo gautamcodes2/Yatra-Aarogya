@@ -5,7 +5,7 @@ import { site, whatsappLink } from "@/lib/site";
 export function WhatsAppFloat() {
   return (
     <a
-      href={whatsappLink(`Hello ${site.name}, I have a question about trekking in Nepal.`)}
+      href={whatsappLink(`Hello ${site.name}, I have a question about travelling in the Himalayas.`)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

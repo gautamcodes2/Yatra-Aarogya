@@ -19,7 +19,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} · Trekking in Nepal with local guides`,
+    default: `${site.name} · Himalayan Treks, Tours & Pilgrimages`,
     template: `%s · ${site.name}`,
   },
   description: site.description,

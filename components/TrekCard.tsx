@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CalendarIcon, GaugeIcon, MountainIcon, SunIcon } from "@/components/Icons";
 import { MountainArt } from "@/components/MountainArt";
@@ -87,7 +87,7 @@ export function TrekCard({ trek, priority = false }: { trek: CardTrek; priority?
       <div className="flex flex-1 flex-col gap-4 p-5">
         <h3 className="font-display text-xl leading-snug font-bold tracking-tight">
           {/* The ::after makes the whole card clickable */}
-          <Link href={`/treks/${trek.slug}`} className="text-navy after:absolute after:inset-0 hover:text-navy">
+          <Link href={`/packages/${trek.slug}`} className="text-navy after:absolute after:inset-0 hover:text-navy">
             {trek.title}
           </Link>
         </h3>

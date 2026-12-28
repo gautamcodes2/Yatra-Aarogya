@@ -91,8 +91,8 @@ export const ChatIcon = (p: IconProps) => (
 export function LogoMark({ size = 34 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 34 34" aria-hidden="true">
-      <rect width="34" height="34" rx="8" fill="#C2410C" />
-      <path d="M6 25l7-11 4 6 3-4 8 9z" fill="#FFFFFF" />
+      <rect width="34" height="34" rx="8" fill="#DCC699" />
+      <path d="M6 25l7-11 4 6 3-4 8 9z" fill="#172823" />
     </svg>
   );
 }

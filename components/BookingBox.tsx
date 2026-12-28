@@ -6,8 +6,8 @@ import { site, whatsappLink } from "@/lib/site";
 import { formatUsd } from "@/lib/treks";
 
 /**
- * Booking card for the trek page. There is no backend yet, so "Book" opens
- * WhatsApp with the trek, date and group size already written in.
+ * Booking card for the package page. There is no backend yet, so "Book" opens
+ * WhatsApp with the journey, date and group size already written in.
  */
 export function BookingBox({
   title,
@@ -32,7 +32,7 @@ export function BookingBox({
 
   return (
     <aside
-      aria-label="Book this trek"
+      aria-label="Book this journey"
       className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 shadow-xl shadow-slate-900/5"
     >
       <div className="flex flex-col gap-0.5">
